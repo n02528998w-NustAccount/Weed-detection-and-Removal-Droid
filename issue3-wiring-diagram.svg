@@ -1,0 +1,116 @@
+<svg viewBox="0 0 1100 775" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1100" height="775" fill="#ffffff"/>
+  <text x="550" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Weed Droid: wiring and power (Issue #3, Arduino Uno)</text>
+  <text x="550" y="52" text-anchor="middle" font-size="13" fill="#444">Draft for review. Items marked ESTIMATE, TO CONFIRM or NOT ASSIGNED must be checked before wiring.</text>
+
+  <!-- Battery pack -->
+  <rect x="40" y="70" width="200" height="110" rx="6" fill="#f7f7f7" stroke="#111" stroke-width="2"/>
+  <text x="140" y="95" text-anchor="middle" font-size="15" font-weight="bold">Battery pack</text>
+  <text x="140" y="117" text-anchor="middle" font-size="12">+ red, − black</text>
+  <text x="140" y="136" text-anchor="middle" font-size="12" fill="#b00">voltage and Ah: TO CONFIRM</text>
+  <text x="140" y="155" text-anchor="middle" font-size="11" fill="#444">feeds L298N and regulator</text>
+  <line x1="240" y1="105" x2="280" y2="105" stroke="#d00" stroke-width="3"/>
+
+  <!-- Switch and fuse -->
+  <rect x="280" y="85" width="100" height="40" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="330" y="109" text-anchor="middle" font-size="13">SW1 power</text>
+  <line x1="380" y1="105" x2="420" y2="105" stroke="#d00" stroke-width="3"/>
+  <rect x="420" y="85" width="120" height="40" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="480" y="103" text-anchor="middle" font-size="12">F1 fuse</text>
+  <text x="480" y="118" text-anchor="middle" font-size="10" fill="#444">proposed, check rating</text>
+  <line x1="540" y1="105" x2="610" y2="105" stroke="#d00" stroke-width="3"/>
+  <text x="575" y="98" text-anchor="middle" font-size="11" fill="#d00">+ battery</text>
+
+  <!-- Regulator (battery to servos) -->
+  <line x1="140" y1="180" x2="140" y2="210" stroke="#d00" stroke-width="3"/>
+  <rect x="40" y="210" width="200" height="60" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="140" y="234" text-anchor="middle" font-size="13" font-weight="bold">5 V regulator (buck)</text>
+  <text x="140" y="254" text-anchor="middle" font-size="11">for both SG90 servos</text>
+  <line x1="20" y1="240" x2="20" y2="455" stroke="#d00" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="20" y1="455" x2="40" y2="455" stroke="#d00" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="12" y="350" font-size="10" fill="#d00" transform="rotate(-90 12 350)">5 V to servos</text>
+
+  <!-- L298N -->
+  <rect x="610" y="70" width="280" height="260" rx="6" fill="#eef5ff" stroke="#111" stroke-width="2"/>
+  <text x="750" y="95" text-anchor="middle" font-size="15" font-weight="bold">L298N motor driver</text>
+  <text x="625" y="122" font-size="12">+12V ← F1 (motor supply)</text>
+  <text x="625" y="142" font-size="12">GND ← common GND</text>
+  <text x="625" y="166" font-size="12" fill="#c60">IN1 ← D8     IN2 ← D9</text>
+  <text x="625" y="186" font-size="12" fill="#c60">IN3 ← D10    IN4 ← D11</text>
+  <text x="625" y="210" font-size="12" fill="#06c">ENA ← D5 (PWM)   ENB ← D6 (PWM)</text>
+  <text x="625" y="240" font-size="12">OUT1/OUT2 → left motors (x2)</text>
+  <text x="625" y="260" font-size="12">OUT3/OUT4 → right motors (x2)</text>
+  <text x="625" y="300" font-size="11" fill="#b00">Remove ENA/ENB jumpers for PWM speed</text>
+
+  <!-- Motors -->
+  <line x1="890" y1="130" x2="950" y2="115" stroke="#c60" stroke-width="2"/>
+  <line x1="890" y1="240" x2="950" y2="205" stroke="#c60" stroke-width="2"/>
+  <rect x="950" y="85" width="130" height="60" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="1015" y="111" text-anchor="middle" font-size="13">Left motors</text>
+  <text x="1015" y="130" text-anchor="middle" font-size="11">2 TT motors</text>
+  <rect x="950" y="180" width="130" height="60" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="1015" y="206" text-anchor="middle" font-size="13">Right motors</text>
+  <text x="1015" y="225" text-anchor="middle" font-size="11">2 TT motors</text>
+
+  <!-- Arduino Uno -->
+  <rect x="280" y="360" width="280" height="240" rx="6" fill="#f3fff3" stroke="#111" stroke-width="2"/>
+  <text x="420" y="385" text-anchor="middle" font-size="15" font-weight="bold">Arduino Uno R3</text>
+  <text x="295" y="410" font-size="12">D2 → front HC-SR04 TRIG</text>
+  <text x="295" y="430" font-size="12" fill="#080">D4 ← front HC-SR04 ECHO</text>
+  <text x="295" y="450" font-size="12" fill="#c60">D3 → front servo signal</text>
+  <text x="295" y="470" font-size="12" fill="#06c">D5, D6 → ENA, ENB</text>
+  <text x="295" y="490" font-size="12" fill="#c60">D8 to D11 → IN1 to IN4</text>
+  <text x="295" y="510" font-size="12" fill="#ca0">D13 → heartbeat (onboard LED)</text>
+  <text x="295" y="530" font-size="12">5V and GND → front HC-SR04</text>
+  <text x="295" y="555" font-size="11" fill="#666">Rear pins: NOT ASSIGNED (proposed A0 to A2)</text>
+  <text x="295" y="578" font-size="12" fill="#800">USB to PC: 115200 baud</text>
+  <line x1="560" y1="390" x2="640" y2="330" stroke="#c60" stroke-width="3"/>
+  <line x1="560" y1="410" x2="690" y2="330" stroke="#06c" stroke-width="3"/>
+
+  <!-- Front HC-SR04 -->
+  <rect x="40" y="330" width="200" height="60" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="140" y="356" text-anchor="middle" font-size="13">Front HC-SR04</text>
+  <text x="140" y="376" text-anchor="middle" font-size="11">TRIG D2, ECHO D4</text>
+  <line x1="240" y1="360" x2="280" y2="395" stroke="#080" stroke-width="2"/>
+
+  <!-- Front servo -->
+  <rect x="40" y="420" width="200" height="60" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="140" y="446" text-anchor="middle" font-size="13">Front SG90 servo</text>
+  <text x="140" y="466" text-anchor="middle" font-size="11">signal D3, power from 5 V reg.</text>
+  <line x1="240" y1="450" x2="280" y2="450" stroke="#c60" stroke-width="2"/>
+
+  <!-- Rear block not assigned -->
+  <rect x="40" y="510" width="200" height="70" rx="6" fill="#fff" stroke="#888" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="140" y="535" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Rear HC-SR04 and servo</text>
+  <text x="140" y="554" text-anchor="middle" font-size="11" fill="#555">NOT ASSIGNED yet</text>
+  <text x="140" y="570" text-anchor="middle" font-size="11" fill="#555">proposed A0, A1, A2</text>
+
+  <!-- PC running Node-RED -->
+  <rect x="610" y="520" width="260" height="60" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="740" y="545" text-anchor="middle" font-size="13">PC running Node-RED</text>
+  <text x="740" y="565" text-anchor="middle" font-size="11">watchdog reads the Uno's serial lines</text>
+  <line x1="560" y1="500" x2="610" y2="545" stroke="#800" stroke-width="2"/>
+
+  <!-- Legend -->
+  <rect x="40" y="606" width="250" height="134" rx="6" fill="#fafafa" stroke="#bbb"/>
+  <text x="52" y="626" font-size="13" font-weight="bold">Wire colour legend</text>
+  <line x1="52" y1="642" x2="80" y2="642" stroke="#d00" stroke-width="3"/><text x="88" y="646" font-size="11">+ battery / 5 V servo</text>
+  <line x1="52" y1="662" x2="80" y2="662" stroke="#111" stroke-width="3"/><text x="88" y="666" font-size="11">GND (common)</text>
+  <line x1="52" y1="682" x2="80" y2="682" stroke="#c60" stroke-width="3"/><text x="88" y="686" font-size="11">logic and servo signal</text>
+  <line x1="52" y1="702" x2="80" y2="702" stroke="#06c" stroke-width="3"/><text x="88" y="706" font-size="11">PWM speed (ENA, ENB)</text>
+  <line x1="52" y1="718" x2="80" y2="718" stroke="#080" stroke-width="3"/><text x="88" y="722" font-size="11">sensor echo and trigger</text>
+  <line x1="52" y1="734" x2="80" y2="734" stroke="#800" stroke-width="3"/><text x="88" y="738" font-size="11">USB serial to PC</text>
+
+  <!-- Power budget -->
+  <rect x="310" y="606" width="750" height="134" rx="6" fill="#fff8e6" stroke="#c90"/>
+  <text x="325" y="626" font-size="13" font-weight="bold">Power budget (running, ESTIMATES unless noted)</text>
+  <text x="325" y="645" font-size="12">Uno 0.05 A | L298N logic 0.03 A | 4 TT motors 0.80 A (0.20 A each)</text>
+  <text x="325" y="663" font-size="12">2 HC-SR04 0.03 A | 2 SG90 idle 0.02 A</text>
+  <text x="325" y="682" font-size="13" font-weight="bold">Running total: 0.93 A | motors stalled: about 4 A from motors alone</text>
+  <text x="325" y="701" font-size="12">Runtime = battery Ah x 0.8 / 0.93 A. Battery capacity: TO CONFIRM.</text>
+  <text x="325" y="717" font-size="11" fill="#555">Example only, 2.0 Ah ASSUMED: about 1.7 h. Motor and servo stall values: check datasheets.</text>
+
+  <!-- Common ground rail -->
+  <line x1="40" y1="752" x2="1060" y2="752" stroke="#111" stroke-width="3"/>
+  <text x="550" y="768" text-anchor="middle" font-size="11" fill="#111">COMMON GND: battery −, L298N GND, Uno GND, HC-SR04 GND, servo GND, regulator −</text>
+</svg>

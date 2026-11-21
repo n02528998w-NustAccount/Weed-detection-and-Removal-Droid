@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {"id": "boot_in1_d8", "type": "xod/gpio/digital-write", "position": {"units": "slots", "x": 0, "y": 0}, "boundLiterals": {"rJjXFA9JQ": "D8", "HJ6HsEngZ": "false"}, "label": "BOOT OFF D8"},
+    {"id": "boot_in2_d9", "type": "xod/gpio/digital-write", "position": {"units": "slots", "x": 3, "y": 0}, "boundLiterals": {"rJjXFA9JQ": "D9", "HJ6HsEngZ": "false"}, "label": "BOOT OFF D9"},
+    {"id": "boot_in3_d10", "type": "xod/gpio/digital-write", "position": {"units": "slots", "x": 6, "y": 0}, "boundLiterals": {"rJjXFA9JQ": "D10", "HJ6HsEngZ": "false"}, "label": "BOOT OFF D10"},
+    {"id": "boot_in4_d11", "type": "xod/gpio/digital-write", "position": {"units": "slots", "x": 9, "y": 0}, "boundLiterals": {"rJjXFA9JQ": "D11", "HJ6HsEngZ": "false"}, "label": "BOOT OFF D11"},
+    {"id": "boot_trig_d2", "type": "xod/gpio/digital-write", "position": {"units": "slots", "x": 12, "y": 0}, "boundLiterals": {"rJjXFA9JQ": "D2", "HJ6HsEngZ": "false"}, "label": "BOOT OFF D2 (TRIG)"},
+    {"id": "boot_servo_d3", "type": "xod/gpio/digital-write", "position": {"units": "slots", "x": 15, "y": 0}, "boundLiterals": {"rJjXFA9JQ": "D3", "HJ6HsEngZ": "false"}, "label": "BOOT OFF D3 (SERVO)"},
+    {"id": "boot_ena_d5", "type": "xod/gpio/pwm-write", "position": {"units": "slots", "x": 0, "y": 3}, "boundLiterals": {"Syro9C9yQ": "D5", "ByXnYHPyb": "0"}, "label": "BOOT OFF D5 (ENA)"},
+    {"id": "boot_enb_d6", "type": "xod/gpio/pwm-write", "position": {"units": "slots", "x": 4, "y": 3}, "boundLiterals": {"Syro9C9yQ": "D6", "ByXnYHPyb": "0"}, "label": "BOOT OFF D6 (ENB)"},
+    {"id": "heartbeat", "type": "@/heartbeat-blink", "position": {"units": "slots", "x": 0, "y": 6}},
+    {"id": "led_d13", "type": "xod/gpio/digital-write", "position": {"units": "slots", "x": 4, "y": 6}, "boundLiterals": {"rJjXFA9JQ": "D13"}, "label": "HEARTBEAT LED D13"}
+  ],
+  "links": [
+    {"id": "l_hb_led", "output": {"nodeId": "heartbeat", "pinKey": "led"}, "input": {"nodeId": "led_d13", "pinKey": "HJ6HsEngZ"}}
+  ]
+}

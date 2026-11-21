@@ -1,0 +1,344 @@
+[
+  {
+    "id": "tab_hb",
+    "type": "tab",
+    "label": "Heartbeat watchdog",
+    "disabled": false,
+    "info": "Issue #3: shows device offline and alerts if no data arrives from the Arduino Uno for 3 seconds. Simulator switch lets you test without the board."
+  },
+  {
+    "id": "ui_base_hb",
+    "type": "ui_base",
+    "theme": {
+      "name": "theme-light",
+      "lightTheme": {
+        "default": "#0094CE",
+        "baseColor": "#0094CE",
+        "edited": false
+      },
+      "darkTheme": {
+        "default": "#097479",
+        "baseColor": "#097479",
+        "edited": false
+      },
+      "customTheme": {
+        "name": "Untitled Theme 1",
+        "default": "#4B7930",
+        "baseColor": "#4B7930"
+      },
+      "themeState": {}
+    },
+    "site": {
+      "name": "Weed Droid",
+      "hideToolbar": "false",
+      "allowSwipe": "false",
+      "lockMenu": "false",
+      "allowTempTheme": "true",
+      "dateFormat": "DD/MM/YYYY",
+      "sizes": {
+        "sx": 48,
+        "sy": 48,
+        "gx": 6,
+        "gy": 6,
+        "cx": 6,
+        "cy": 6,
+        "px": 0,
+        "py": 0
+      }
+    }
+  },
+  {
+    "id": "ui_grp_hb",
+    "type": "ui_group",
+    "name": "Heartbeat",
+    "page": "ui_page_hb",
+    "width": "6",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": ""
+  },
+  {
+    "id": "ui_page_hb",
+    "type": "ui_page",
+    "name": "Droid",
+    "ui": "ui_tab_hb",
+    "path": "/page1",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "ui_base_hb",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      }
+    ],
+    "order": 1,
+    "className": ""
+  },
+  {
+    "id": "ui_tab_hb",
+    "type": "ui_tab",
+    "name": "Droid",
+    "icon": "dashboard",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "serial_uno",
+    "type": "serial-port",
+    "name": "Uno USB serial",
+    "serialport": "COM3",
+    "serialbaud": "115200",
+    "databits": "8",
+    "parity": "none",
+    "stopbits": "1",
+    "waitfor": "",
+    "dtr": "none",
+    "rts": "none",
+    "cts": "none",
+    "dsr": "none",
+    "newline": "\\n",
+    "bin": "false",
+    "out": "char",
+    "addchar": "",
+    "responsetimeout": "10000"
+  },
+  {
+    "id": "serial_in_uno",
+    "type": "serial in",
+    "z": "tab_hb",
+    "name": "Uno heartbeat (HB lines)",
+    "serial": "serial_uno",
+    "x": 120,
+    "y": 200,
+    "wires": [
+      [
+        "wd_hb"
+      ]
+    ]
+  },
+  {
+    "id": "inj_start",
+    "type": "inject",
+    "z": "tab_hb",
+    "name": "Arm watchdog at deploy",
+    "props": [
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "start",
+    "payload": "",
+    "payloadType": "date",
+    "x": 120,
+    "y": 260,
+    "wires": [
+      [
+        "wd_hb"
+      ]
+    ]
+  },
+  {
+    "id": "wd_hb",
+    "type": "function",
+    "z": "tab_hb",
+    "name": "Heartbeat watchdog",
+    "func": "// Heartbeat watchdog for the Arduino Uno droid.\n// Any message from the Uno's serial line (or the simulator) counts as data.\n// Input topic 'start' = armed once at deploy, so a missing device is caught.\n// Output 1: status text, sent only when the state changes.\n// Output 2: offline alert, sent once per offline event.\nconst TIMEOUT_MS = 3000;\n\nfunction arm() {\n    const old = context.get('timer');\n    if (old) clearTimeout(old);\n    const t = setTimeout(() => {\n        context.set('timer', null);\n        if (context.get('state') !== 'offline') {\n            context.set('state', 'offline');\n            node.send([\n                { payload: 'device offline' },\n                { payload: 'ALERT: device offline, no heartbeat for 3 s' }\n            ]);\n        }\n    }, TIMEOUT_MS);\n    context.set('timer', t);\n}\n\nif (msg.topic !== 'start') {\n    const prev = context.get('state') || 'waiting';\n    context.set('state', 'online');\n    arm();\n    if (prev !== 'online') {\n        return [{ payload: 'device online' }, null];\n    }\n    return null;\n}\nif (msg.topic === 'start') {\n    arm();\n    return null;\n}\nreturn null;",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 340,
+    "y": 230,
+    "wires": [
+      [
+        "ui_status_hb",
+        "dbg_status_hb"
+      ],
+      [
+        "ui_toast_hb",
+        "dbg_alert_hb"
+      ]
+    ]
+  },
+  {
+    "id": "ui_status_hb",
+    "type": "ui_text",
+    "z": "tab_hb",
+    "group": "ui_grp_hb",
+    "order": 1,
+    "width": "6",
+    "height": "1",
+    "name": "Device status",
+    "label": "Device",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#000000",
+    "x": 560,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "ui_toast_hb",
+    "type": "ui_toast",
+    "z": "tab_hb",
+    "position": "top right",
+    "displayTime": "5",
+    "highlight": "red",
+    "sendall": true,
+    "outputs": 0,
+    "ok": "OK",
+    "cancel": "",
+    "raw": false,
+    "topic": "",
+    "name": "Offline alert",
+    "x": 560,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "dbg_status_hb",
+    "type": "debug",
+    "z": "tab_hb",
+    "name": "Status",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 560,
+    "y": 170,
+    "wires": []
+  },
+  {
+    "id": "dbg_alert_hb",
+    "type": "debug",
+    "z": "tab_hb",
+    "name": "ALERT",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 560,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "ui_sim_hb",
+    "type": "ui_switch",
+    "z": "tab_hb",
+    "name": "Simulate heartbeat",
+    "label": "Simulate heartbeat",
+    "group": "ui_grp_hb",
+    "order": 2,
+    "width": "6",
+    "height": "1",
+    "passthru": false,
+    "decouple": "false",
+    "topic": "",
+    "topicType": "str",
+    "style": "",
+    "onvalue": "true",
+    "onvalueType": "bool",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "false",
+    "offvalueType": "bool",
+    "officon": "",
+    "offcolor": "",
+    "animate": false,
+    "x": 120,
+    "y": 360,
+    "wires": [
+      [
+        "sim_set_hb"
+      ]
+    ]
+  },
+  {
+    "id": "sim_set_hb",
+    "type": "function",
+    "z": "tab_hb",
+    "name": "Set simulator flag",
+    "func": "// Store the simulator switch state (true = beats flow, false = beats stop).\nflow.set('sim_on', msg.payload === true);\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 340,
+    "y": 360,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "inj_tick_hb",
+    "type": "inject",
+    "z": "tab_hb",
+    "name": "Simulated beat every 1 s",
+    "props": [
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "droid/heartbeat",
+    "payload": "beat",
+    "payloadType": "str",
+    "x": 120,
+    "y": 420,
+    "wires": [
+      [
+        "sim_gate_hb"
+      ]
+    ]
+  },
+  {
+    "id": "sim_gate_hb",
+    "type": "function",
+    "z": "tab_hb",
+    "name": "Simulator gate",
+    "func": "// Pass a simulated beat only while the simulator switch is on.\nreturn flow.get('sim_on') ? msg : null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 340,
+    "y": 420,
+    "wires": [
+      [
+        "wd_hb"
+      ]
+    ]
+  }
+]
